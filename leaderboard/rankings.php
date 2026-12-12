@@ -115,6 +115,10 @@ function renderDetails($data)
 
 function handleOrderBy(&$data) {
     global $orderby, $pastyear, $orderByDeathMatch, $orderByInstagib, $orderByRocketArena, $orderByTotal;
+
+    for ($i = 0; $i < count($data['rankings']); $i++) {
+        $data['rankings'][$i]['rank'] = intval($data['rankings'][$i]['rank']);
+    }
      
     $deathMatchHeader = 'DEATHMATCH';
     $instagibHeader = 'INSTAGIB';

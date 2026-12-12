@@ -169,8 +169,8 @@ if (count($winners) > 0) {
         $medal = array('1st 🥇', '2nd 🥈', '3rd 🥉');
         echo "                    <div style=\"text-align: center;\">\n";
         echo "                        <div style=\"font-size: 20px; font-weight: bold; $style\">".$medal[$place-1]."</div>\n";
-        echo "                        <div style=\"font-size: 18px; margin-top: 10px;\" class=\"winner-name\">".$winner['name']."</div>\n";
-        echo "                        <div style=\"font-size: 14px; margin-top: 5px;\">Total score: ".$winner['score']."</div>\n";
+        echo "                        <div style=\"font-size: 18px; margin-top: 10px;\" class=\"winner-name\">".htmlspecialchars($winner['name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')."</div>\n";
+        echo "                        <div style=\"font-size: 14px; margin-top: 5px;\">Total score: ".htmlspecialchars($winner['score'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')."</div>\n";
         echo "                    </div>\n";
     }
     
@@ -212,7 +212,7 @@ function renderMemorialFile($file, $roundLabel) {
 
     $data_json = getCachedContents($file);
     if (strlen($data_json) == 0) {
-        echo "Warning, empty file: ".$file;
+        echo "Warning, empty file: ".htmlspecialchars($file, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         return;
     }
 
@@ -249,7 +249,7 @@ function renderMemorialFile($file, $roundLabel) {
     // Display round note if it exists
     if (isset($data['round_note']) && strlen($data['round_note']) > 0) {
         $detailsHtml = $detailsHtml."<div style=\"margin-bottom: 10px; padding: 8px 15px; background-color: rgba(0, 255, 0, 0.1); border: 1px solid #00ff00; border-radius: 3px; color: #00ff00; font-size: 12px; text-align: center;\">\n";
-        $detailsHtml = $detailsHtml.$data['round_note']."\n";
+        $detailsHtml = $detailsHtml.htmlspecialchars($data['round_note'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')."\n";
         $detailsHtml = $detailsHtml."</div>\n";
     }
     
@@ -282,7 +282,7 @@ function enrichMemorialData($file, $data, $roundLabel)
    
     $tourneyTitle = htmlspecialchars(strlen($file) <= 40 ? '- No title -' : str_replace('_', ' ', substr($file, 36, strlen($file) - 41)));
     $tourneyDateString = substr($file, 16, 10);
-    $tourneyId = str_replace(' ', '', $tourneyTitle).$tourneyDateString;
+    $tourneyId = hash('sha256', $file);
     
     // Fill tourney title, tourney link, tourney id and tourney date which are used in the templates
     $data['tourney_title'] = $roundLabel;
@@ -292,7 +292,7 @@ function enrichMemorialData($file, $data, $roundLabel)
     
     // Preserve note if it exists
     if (!isset($data['round_note']) && isset($data['note'])) {
-        $data['round_note'] = htmlspecialchars($data['note']);
+        $data['round_note'] = $data['note'];
     }
     
     return $data;

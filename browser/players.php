@@ -176,7 +176,7 @@ function GeneratePlayerInfo(&$control)
 	echo "<table id=cdtable class=info>\n";
 
 	echo "<tr><th>Name</th>";
-	echo "<td>{$control['id']}</td></tr>\n";
+	echo "<td>".htmlspecialchars($control['id'], ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1')."</td></tr>\n";
 
 	echo "<tr><th>Time playing</th>";
 	echo "<td>".MinutesToString($pllog_row['playertime'])."</td></tr>\n";
@@ -198,7 +198,7 @@ function GeneratePlayerInfo(&$control)
 	
 	if($num_servers > 0)
 	{
-		echo "<div class=cdsubtitle>{$control['id']} has played on {$num_servers} servers</div>\n";
+		echo "<div class=cdsubtitle>".htmlspecialchars($control['id'], ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1')." has played on {$num_servers} servers</div>\n";
 
 		if($num_servers > 50)
 			echo "<p class=cdbody>Top 50 results shown</p>";
@@ -240,7 +240,7 @@ function GeneratePlayerInfo(&$control)
 	
 	if($num_maps > 0)
 	{
-		echo "<div class=cdsubtitle>{$control['id']} has played on {$num_maps} maps</div>\n";
+		echo "<div class=cdsubtitle>".htmlspecialchars($control['id'], ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1')." has played on {$num_maps} maps</div>\n";
 
 		if($num_maps > 50)
 			echo "<p class=cdbody>Top 50 times shown</p>";
@@ -277,7 +277,7 @@ function GeneratePlayerInfo(&$control)
 	
 	if($num_matches > 0)
 	{
-		echo "<div class=cdsubtitle>Experimental: Tracking {$control['id']} across {$num_matches} matches</div>\n";
+		echo "<div class=cdsubtitle>Experimental: Tracking ".htmlspecialchars($control['id'], ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1')." across {$num_matches} matches</div>\n";
 
 		if($num_maps > 50)
 			echo "<p class=cdbody>First 50 matches shown</p>";

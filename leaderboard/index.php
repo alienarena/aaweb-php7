@@ -294,7 +294,7 @@ function renderScoreListAndPrepareDetails($file)
 
     $data_json = getCachedContents($file);
     if (strlen($data_json) == 0) {
-        echo "Warning, empty file: ".$file;
+        echo "Warning, empty file: ".htmlspecialchars($file, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         return false;
     }
 
@@ -374,7 +374,7 @@ function enrichData($file, $data)
    
     $tourneyTitle = htmlspecialchars(strlen($file) <= 35 ? '- No title -' : str_replace('_', ' ', substr($file, 31, strlen($file) - 36)));
     $tourneyDateString = substr($file, 11, 10);
-    $tourneyId = str_replace(' ', '', $tourneyTitle).$tourneyDateString;
+    $tourneyId = hash('sha256', $file);
     
     // Fill tourney title, tourney link, tourney id and tourney date which are used in the templates
     $data['tourney_title'] = ($singleTourneyMode || $onlyLastTourney) && strtolower($tourneyTitle) != 'funround' ? 'Main round' : $tourneyTitle;

@@ -25,6 +25,7 @@ function ShowMapImage($mapname, $thumbnail = 0, $addlink = 1)
 {
 	$filename = GetFilename();
 	$info = '';  /* Function returns an information string */
+	$mapname_html = htmlspecialchars($mapname, ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1');
 	
 	$defaultmapfile = "default.jpg";
 	$mapfile = "{$mapname}.jpg";
@@ -41,9 +42,9 @@ function ShowMapImage($mapname, $thumbnail = 0, $addlink = 1)
 	}
 	
 	if($addlink)
-		echo "<a href=\"{$filename}?action=mapinfo&amp;id={$mapname}\">";
+		echo "<a href=\"{$filename}?action=mapinfo&amp;id=".rawurlencode($mapname)."\">";
 
-	echo "<img border=0 alt={$mapname} width={$width} height={$height} src=\"";
+	echo "<img border=0 alt=\"{$mapname_html}\" width={$width} height={$height} src=\"";
 	
 	$mappath = "maps/1st/{$mapfile}";
 	if(file_exists($mappath))
@@ -106,7 +107,7 @@ function GenerateMapTable(&$control)
 	    echo "<tr>";
 		echo "<td>";
 			ShowMapImage($mapname=$svlog_row['mapname'], $thumbnail=1, $addlink=1);
-			echo "{$svlog_row['mapname']}";
+			echo htmlspecialchars($svlog_row['mapname'], ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1');
 /*		<a href=\"{$filename}?action=mapinfo&amp;id={$svlog_row['mapname']}\">{$svlog_row['mapname']}</a> */
 		echo "</td>";
 		echo "<td>".MinutesToString($svlog_row['playertime'])."</td>";
@@ -168,7 +169,7 @@ function GenerateMapInfo(&$control)
 	echo "<table id=cdtable class=info>\n";
 
 	echo "<tr><th>Map name</th>";
-	echo "<td>{$control['id']}</td></tr>\n";
+	echo "<td>".htmlspecialchars($control['id'], ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1')."</td></tr>\n";
 
 	echo "<tr><th>Info</th>";
 	echo "<td>{$info}</td></tr>\n";
@@ -202,7 +203,7 @@ function GenerateMapInfo(&$control)
 	
 	if($num_players > 0)
 	{
-		echo "<div class=cdsubtitle>{$num_players} players have been using {$control['id']}</div>\n";
+		echo "<div class=cdsubtitle>{$num_players} players have been using ".htmlspecialchars($control['id'], ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1')."</div>\n";
 
 		if($num_players > 50)
 			echo "<p class=cdbody>Top 50 results shown</p>";
@@ -238,7 +239,7 @@ function GenerateMapInfo(&$control)
 	
 	if($num_servers > 0)
 	{
-		echo "<div class=cdsubtitle>{$num_servers} servers have hosted {$control['id']}</div>\n";
+		echo "<div class=cdsubtitle>{$num_servers} servers have hosted ".htmlspecialchars($control['id'], ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1')."</div>\n";
 
 		if($num_servers > 50)
 			echo "<p class=cdbody>Top 50 results shown</p>";
@@ -288,14 +289,14 @@ function DoMapSearch(&$control)
 			return;
 		}
 
-		echo '<p class=cdsubtitle>'.mysqli_num_rows($svlog_result).' results for \''.htmlspecialchars($_POST['searchstring']).'\'</p>';
+		echo '<p class=cdsubtitle>'.mysqli_num_rows($svlog_result).' results for \''.htmlspecialchars($_POST['searchstring'], ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1').'\'</p>';
 		
 		echo "<p style=cdbody>";
 		while($svlog_row = mysqli_fetch_array($svlog_result, MYSQLI_ASSOC))
 		{
 			$control['action'] = 'mapinfo';
 			$control['id'] = $svlog_row['mapname'];
-			echo "<a href=\"".Generate_URL($control)."\">".$svlog_row['mapname']."</a><br>\n";
+			echo "<a href=\"".Generate_URL($control)."\">".htmlspecialchars($svlog_row['mapname'], ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1')."</a><br>\n";
 		} 
 		mysqli_free_result($svlog_result);
 		echo "</p>\n";

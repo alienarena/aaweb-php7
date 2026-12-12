@@ -208,14 +208,19 @@ function LimitString($string, $len)
 function GenerateInfoLink($type = "player", $name)
 {
 	$filename = GetFilename();
-	$string  = "<a href=\"{$filename}?action={$type}info&amp;id={$name}\">{$name}</a>";
+	$type = htmlspecialchars($type, ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1');
+	$id = rawurlencode($name);
+	$name = htmlspecialchars($name, ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1');
+	$string  = "<a href=\"{$filename}?action={$type}info&amp;id={$id}\">{$name}</a>";
 	return $string;
 }
 
 function GenerateMapLink($name)
 {
 	$filename = GetFilename();
-	$string  = "<a href=\"{$filename}?action=mapinfo&amp;id={$name}\">{$name}</a>";
+	$id = rawurlencode($name);
+	$name = htmlspecialchars($name, ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1');
+	$string  = "<a href=\"{$filename}?action=mapinfo&amp;id={$id}\">{$name}</a>";
 	return $string;
 }
 
@@ -228,13 +233,13 @@ function GetServerNameFromID($id = 0)
 	$svinfo_result = mysqli_query($conn,$query);
 	$svinfo_row = mysqli_fetch_array($svinfo_result, MYSQLI_ASSOC);
 	
-	$string = "<a href=\"{$filename}?action=serverinfo&amp;id={$id}\">";
+	$string = "<a href=\"{$filename}?action=serverinfo&amp;id=".rawurlencode($id)."\">";
 	if($svinfo_row['hostname'] == "")
-		$string = $string."(unnamed: {$svinfo_row['ip']})</a>";
+		$string = $string.htmlspecialchars("(unnamed: {$svinfo_row['ip']})", ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1')."</a>";
 	elseif($svinfo_row['hostname'] == "noname")
-		$string = $string."noname ({$svinfo_row['ip']})</a>";
+		$string = $string.htmlspecialchars("noname ({$svinfo_row['ip']})", ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1')."</a>";
 	else
-		$string = $string.LimitString($svinfo_row['hostname'],40)."</a>";
+		$string = $string.htmlspecialchars(LimitString($svinfo_row['hostname'],40), ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1')."</a>";
 		
 	return $string;
 }
